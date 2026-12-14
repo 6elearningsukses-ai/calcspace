@@ -134,7 +134,7 @@ button.card:hover{border-color:var(--blue)}
 .ctl{display:flex;flex-direction:column;gap:6px}
 input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 select,input[type=text],input[type=password]{font:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;width:100%}
-.plot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:pan-y}
+.plot{display:block;width:100%;max-width:440px;margin-inline:auto;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:pan-y}
 .gl{stroke:var(--grid);stroke-width:1}
 .ax{stroke:var(--axis);stroke-width:1.5}
 .cv{fill:none;stroke:var(--ink);stroke-width:2.5}
@@ -292,6 +292,21 @@ math{font-size:1.12em}
 .lfb.no>b:first-child{color:var(--bad)}
 .lfb .pb{display:block;margin-top:4px}
 @media (max-width:560px){.isian{padding-left:0}.rich .q{padding:12px}.qcontent{line-height:1.75}}
+/* ===== Materi lengkap: cara menghitung limit aljabar ===== */
+.alur{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.alur .steps{line-height:1.8}
+#mbody{display:flex;flex-direction:column;gap:14px;min-width:0}
+#mbody .steps{line-height:1.8}
+.bantu{border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.bantu .mdisp .katex-display{margin:.15em 0}
+.exlist{display:flex;flex-direction:column;gap:14px}
+.exbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:10px;min-width:0}
+.exq{font-weight:600;line-height:1.8}
+.sol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:sl}
+.sol li{position:relative;padding-left:36px;line-height:1.8;min-width:0;counter-increment:sl}
+.sol li::before{content:counter(sl);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--blue);font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.ans{background:#F0FBF4;border-left:5px solid var(--green);padding:10px 14px;border-radius:0 10px 10px 0;font-weight:600;line-height:1.8}
+@media (max-width:560px){.exbox{padding:12px}.sol li{padding-left:32px}}
 </style>
 </head>
 <body>
@@ -313,7 +328,7 @@ math{font-size:1.12em}
         <h2>Materi yang akan kamu pelajari</h2>
         <p>Pembelajaran di CALCSPACE terbagi menjadi dua materi yang saling berkaitan. Limit menjadi fondasi, dan turunan dibangun di atasnya.</p>
         <div class="mlist">
-          <div class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg></span><span class="tx"><span class="lab">Materi 1</span><h3>Limit fungsi</h3><p>Mempelajari ke mana nilai suatu fungsi menuju ketika x semakin dekat ke sebuah titik, meskipun fungsinya tidak terdefinisi tepat di titik itu.</p><ul><li>Konsep limit</li><li>Menghitung limit aljabar</li></ul></span></div>
+          <div class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg></span><span class="tx"><span class="lab">Materi 1</span><h3>Limit fungsi</h3><p>Mempelajari ke mana nilai suatu fungsi menuju ketika x semakin dekat ke sebuah titik, meskipun fungsinya tidak terdefinisi tepat di titik itu.</p><ul><li>Konsep limit</li><li>Menghitung limit aljabar: substitusi, faktorisasi, dan mengalikan sekawan</li></ul></span></div>
           <div class="card"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4 0 4-10 9-10s5 10 9 10"/></svg></span><span class="tx"><span class="lab">Materi 2</span><h3>Turunan fungsi</h3><p>Mempelajari laju perubahan dan gradien garis singgung kurva, serta cara memakainya untuk menentukan kapan fungsi naik, turun, atau mencapai nilai stasioner.</p><ul><li>Konsep turunan</li><li>Aturan turunan</li><li>Penerapan turunan</li></ul></span></div>
         </div>
       </div>
@@ -408,9 +423,10 @@ var LIM_A={fns:[
   {label:'f(x) = |x| / x, x → 0',f:function(x){return Math.abs(x)<1e-9?NaN:Math.abs(x)/x},a:0,xr:[-3,3],yr:[-2,2],dmax:2,holes:[[0,-1],[0,1]],L:null,note:'Dari kiri nilainya −1, dari kanan nilainya 1. Karena berbeda, limit tidak ada.'}
 ]};
 var LIM_B={fns:[
-  {label:'f(x) = (x² − 9) / (x − 3), x → 3',f:function(x){return Math.abs(x-3)<1e-9?NaN:(x*x-9)/(x-3)},a:3,xr:[0,6],yr:[0,10],dmax:3,holes:[[3,6]],L:6,note:'Faktorkan: (x − 3)(x + 3)/(x − 3) = x + 3. Untuk x → 3 hasilnya 6.'},
-  {label:'f(x) = (x² − x − 6) / (x − 3), x → 3',f:function(x){return Math.abs(x-3)<1e-9?NaN:(x*x-x-6)/(x-3)},a:3,xr:[0,6],yr:[0,9],dmax:3,holes:[[3,5]],L:5,note:'Faktorkan: (x − 3)(x + 2)/(x − 3) = x + 2. Untuk x → 3 hasilnya 5.'},
-  {label:'f(x) = (√x − 2) / (x − 4), x → 4',f:function(x){return (x<0||Math.abs(x-4)<1e-9)?NaN:(Math.sqrt(x)-2)/(x-4)},a:4,xr:[0,9],yr:[0,0.6],dmax:3,holes:[[4,0.25]],L:0.25,Ltext:'0,25',note:'Kalikan dengan sekawan: (√x − 2)/(x − 4) = 1/(√x + 2). Untuk x → 4 hasilnya 1/4.'}
+  {label:'f(x) = x² − 2x + 3, x → 2',f:function(x){return x*x-2*x+3},a:2,xr:[-1,4],yr:[0,12],dmax:2,holes:[],L:3,note:'Cara 1 (substitusi): fungsi polinomial terdefinisi di x = 2, jadi limitnya sama dengan f(2) = 4 − 4 + 3 = 3.'},
+  {label:'f(x) = (x² − 9) / (x − 3), x → 3',f:function(x){return Math.abs(x-3)<1e-9?NaN:(x*x-9)/(x-3)},a:3,xr:[0,6],yr:[0,10],dmax:3,holes:[[3,6]],L:6,note:'Cara 2 (faktorisasi): (x − 3)(x + 3)/(x − 3) = x + 3. Untuk x → 3 hasilnya 6.'},
+  {label:'f(x) = (x² − x − 6) / (x − 3), x → 3',f:function(x){return Math.abs(x-3)<1e-9?NaN:(x*x-x-6)/(x-3)},a:3,xr:[0,6],yr:[0,9],dmax:3,holes:[[3,5]],L:5,note:'Cara 2 (faktorisasi): (x − 3)(x + 2)/(x − 3) = x + 2. Untuk x → 3 hasilnya 5.'},
+  {label:'f(x) = (√x − 2) / (x − 4), x → 4',f:function(x){return (x<0||Math.abs(x-4)<1e-9)?NaN:(Math.sqrt(x)-2)/(x-4)},a:4,xr:[0,9],yr:[0,0.6],dmax:3,holes:[[4,0.25]],L:0.25,Ltext:'0,25',note:'Cara 3 (sekawan): (√x − 2)/(x − 4) = 1/(√x + 2). Untuk x → 4 hasilnya 1/4.'}
 ]};
 var SEC={fns:[
   {label:'f(x) = x²',f:function(x){return x*x},d:function(x){return 2*x},xr:[-3,3],yr:[-1,9],amin:-2.5,amax:2.5,rule:'f′(x) = 2x'},
@@ -434,9 +450,151 @@ var SUBS=[
   formulas:['lim f(x) = L   (x → a)','limit kiri = limit kanan = L  →  limit ada'],
   widget:{type:'limit',cfg:LIM_A},
   ex:{q:'Tentukan lim (x² − 4)/(x − 2) untuk x → 2 dengan melihat nilai di sekitar 2.',steps:['Substitusi x = 2 menghasilkan 0/0, jadi belum bisa disimpulkan.','Dari kiri: x = 1,9 menghasilkan 3,9 dan x = 1,99 menghasilkan 3,99.','Dari kanan: x = 2,1 menghasilkan 4,1 dan x = 2,01 menghasilkan 4,01.','Nilai dari kiri dan kanan sama-sama mendekati 4, jadi limitnya 4.']}},
- {id:'1.2',m:'limit',title:'Menghitung limit aljabar',icon:'book',goal:'Menghitung limit dengan substitusi, faktorisasi, dan sekawan.',
-  text:['Langkah pertama selalu substitusi langsung. Jika hasilnya bilangan biasa, itulah limitnya. Jika hasilnya 0/0, ubah bentuk fungsinya terlebih dahulu.','Dua cara yang sering dipakai: faktorisasi lalu coret faktor yang sama, dan kalikan dengan sekawan jika ada bentuk akar.'],
-  formulas:['(x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3) = x + 3','(√x − 2)/(x − 4) = 1/(√x + 2)'],
+ {id:'1.2',m:'limit',title:'Menghitung limit aljabar',icon:'book',goal:'Menghitung limit aljabar dengan tiga cara: substitusi langsung, faktorisasi, dan mengalikan dengan sekawan.',
+  text:['Menghitung limit aljabar selalu dimulai dengan substitusi langsung, yaitu mengganti x dengan nilai yang didekati. Hasil substitusi menentukan langkah berikutnya.','Jika hasilnya bilangan real, itulah nilai limitnya. Jika hasilnya bentuk tak tentu 0/0, bentuk fungsinya harus diubah dulu: dengan faktorisasi bila berbentuk polinomial, atau dengan mengalikan sekawan bila memuat bentuk akar.'],
+  formulas:[],
+  rinci:[
+   {lab:'Contoh pengantar 1 · Faktorisasi',q:'Tentukan $\\lim\\limits_{x\\to 3}\\dfrac{x^2-9}{x-3}$.',s:[
+     ['Substitusikan dulu $x=3$ untuk melihat bentuknya. Pembilang bernilai $3^2-9=0$ dan penyebut bernilai $3-3=0$.','\\dfrac{3^2-9}{3-3}=\\dfrac{9-9}{0}=\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+     ['Bentuk $\\dfrac{0}{0}$ belum bisa disimpulkan, jadi bentuk fungsinya harus diubah. Pembilang dan penyebutnya berbentuk polinomial tanpa akar, maka cara yang dipakai adalah faktorisasi.'],
+     ['Pembilang $x^2-9$ adalah selisih dua kuadrat, yaitu $x^2-3^2$. Gunakan rumus $a^2-b^2=(a-b)(a+b)$.','x^2-9=x^2-3^2=(x-3)(x+3)'],
+     ['Tulis ulang limitnya dengan pembilang yang sudah difaktorkan.','\\lim\\limits_{x\\to 3}\\dfrac{x^2-9}{x-3}=\\lim\\limits_{x\\to 3}\\dfrac{(x-3)(x+3)}{x-3}'],
+     ['Karena $x$ hanya mendekati $3$ dan tidak sama dengan $3$, faktor $(x-3)$ tidak bernilai nol. Jadi faktor $(x-3)$ di pembilang dan penyebut boleh dicoret.','=\\lim\\limits_{x\\to 3}(x+3)'],
+     ['Bentuknya sudah sederhana dan tidak lagi menghasilkan $\\dfrac{0}{0}$. Substitusikan lagi $x=3$.','=3+3=6']],
+    ans:'$\\lim\\limits_{x\\to 3}\\dfrac{x^2-9}{x-3}=6$',
+    cat:'Artinya, grafik $y=\\dfrac{x^2-9}{x-3}$ sama dengan garis $y=x+3$, hanya berlubang di titik $(3,\\,6)$. Coba lihat di widget di bawah.'},
+   {lab:'Contoh pengantar 2 · Mengalikan sekawan',q:'Tentukan $\\lim\\limits_{x\\to 4}\\dfrac{\\sqrt{x}-2}{x-4}$.',s:[
+     ['Substitusikan dulu $x=4$ untuk melihat bentuknya.','\\dfrac{\\sqrt{4}-2}{4-4}=\\dfrac{2-2}{0}=\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+     ['Hasilnya $\\dfrac{0}{0}$ dan pembilangnya memuat akar, sehingga sulit difaktorkan biasa. Cara yang dipakai adalah mengalikan dengan sekawan. Sekawan dari $\\sqrt{x}-2$ adalah $\\sqrt{x}+2$ (tanda di tengahnya dibalik).'],
+     ['Kalikan pembilang dan penyebut dengan sekawan tersebut. Karena $\\dfrac{\\sqrt{x}+2}{\\sqrt{x}+2}=1$, nilai fungsinya tidak berubah.','\\lim\\limits_{x\\to 4}\\dfrac{\\sqrt{x}-2}{x-4}=\\lim\\limits_{x\\to 4}\\dfrac{\\sqrt{x}-2}{x-4}\\cdot\\dfrac{\\sqrt{x}+2}{\\sqrt{x}+2}'],
+     ['Hitung pembilangnya dengan rumus $(p-q)(p+q)=p^2-q^2$. Akarnya hilang.','\\left(\\sqrt{x}-2\\right)\\left(\\sqrt{x}+2\\right)=\\left(\\sqrt{x}\\right)^2-2^2=x-4'],
+     ['Penyebutnya cukup ditulis sebagai perkalian, tidak perlu dijabarkan, supaya faktor $(x-4)$ terlihat.','=\\lim\\limits_{x\\to 4}\\dfrac{x-4}{(x-4)\\left(\\sqrt{x}+2\\right)}'],
+     ['Karena $x\\neq 4$, faktor $(x-4)$ tidak bernilai nol dan boleh dicoret. Pembilang yang tersisa adalah $1$.','=\\lim\\limits_{x\\to 4}\\dfrac{1}{\\sqrt{x}+2}'],
+     ['Substitusikan lagi $x=4$.','=\\dfrac{1}{\\sqrt{4}+2}=\\dfrac{1}{2+2}=\\dfrac{1}{4}']],
+    ans:'$\\lim\\limits_{x\\to 4}\\dfrac{\\sqrt{x}-2}{x-4}=\\dfrac{1}{4}=0{,}25$'}
+  ],
+  metode:{
+   alur:[
+    'Substitusikan $x=a$ langsung ke $f(x)$.',
+    'Jika hasilnya bilangan real $L$, termasuk $\\dfrac{0}{k}=0$ dengan $k\\neq 0$, maka nilai limitnya $L$. Selesai dengan Cara 1.',
+    'Jika hasilnya $\\dfrac{k}{0}$ dengan $k\\neq 0$, limitnya tidak berhingga atau tidak ada. Periksa limit kiri dan limit kanan.',
+    'Jika hasilnya $\\dfrac{0}{0}$ (bentuk tak tentu), ubah dulu bentuk fungsinya: faktorkan bila berbentuk polinomial (Cara 2), atau kalikan sekawan bila memuat akar (Cara 3).',
+    'Setelah faktor penyebab nol dicoret, substitusikan lagi $x=a$ ke bentuk yang baru.'
+   ],
+   cara:[
+    {judul:'Substitusi langsung',tab:'Substitusi',
+     kapan:'Selalu dicoba pertama kali. Cara ini langsung berhasil jika $f(a)$ terdefinisi, misalnya fungsi polinomial, fungsi pecahan yang penyebutnya tidak nol di $x=a$, atau fungsi akar yang nilai di dalam akarnya tidak negatif.',
+     konsep:'Untuk fungsi seperti ini, nilai $f(x)$ di sekitar $a$ mendekati nilai fungsi di $a$ itu sendiri, sehingga berlaku:',
+     rumus:'\\lim\\limits_{x\\to a} f(x)=f(a)',
+     langkah:['Tulis soal limitnya, lalu ganti setiap $x$ dengan $a$.','Hitung dengan urutan operasi yang benar: pangkat atau akar, lalu kali atau bagi, lalu tambah atau kurang.','Periksa hasilnya. Bilangan real berarti itulah nilai limitnya. Bentuk $\\dfrac{0}{0}$ berarti lanjut ke Cara 2 atau Cara 3.'],
+     bantu:{judul:'Sifat-sifat limit yang membuat substitusi sah',items:[
+      '\\lim\\limits_{x\\to a} k = k \\quad\\text{dan}\\quad \\lim\\limits_{x\\to a} x = a',
+      '\\lim\\limits_{x\\to a}\\left[f(x)\\pm g(x)\\right]=\\lim\\limits_{x\\to a} f(x)\\pm\\lim\\limits_{x\\to a} g(x)',
+      '\\lim\\limits_{x\\to a} k\\,f(x)=k\\lim\\limits_{x\\to a} f(x)',
+      '\\lim\\limits_{x\\to a}\\left[f(x)\\cdot g(x)\\right]=\\lim\\limits_{x\\to a} f(x)\\cdot\\lim\\limits_{x\\to a} g(x)',
+      '\\lim\\limits_{x\\to a}\\dfrac{f(x)}{g(x)}=\\dfrac{\\lim\\limits_{x\\to a} f(x)}{\\lim\\limits_{x\\to a} g(x)},\\ \\text{asalkan}\\ \\lim\\limits_{x\\to a} g(x)\\neq 0',
+      '\\lim\\limits_{x\\to a}\\left[f(x)\\right]^n=\\left[\\lim\\limits_{x\\to a} f(x)\\right]^n \\quad\\text{dan}\\quad \\lim\\limits_{x\\to a}\\sqrt{f(x)}=\\sqrt{\\lim\\limits_{x\\to a} f(x)}'
+     ]},
+     contoh:[
+      {q:'Tentukan $\\lim\\limits_{x\\to 2}\\left(3x^2-4x+1\\right)$.',s:[
+        ['Fungsinya polinomial, jadi substitusikan $x=2$ ke setiap suku.','\\lim\\limits_{x\\to 2}\\left(3x^2-4x+1\\right)=3(2)^2-4(2)+1'],
+        ['Hitung pangkat lebih dulu, lalu perkalian.','=3(4)-8+1=12-8+1'],
+        ['Jumlahkan hasilnya.','=5']],ans:'$\\lim\\limits_{x\\to 2}\\left(3x^2-4x+1\\right)=5$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 3}\\dfrac{x^2+1}{x-1}$.',s:[
+        ['Periksa penyebut di $x=3$: $3-1=2\\neq 0$. Karena penyebutnya tidak nol, substitusi boleh dipakai.'],
+        ['Substitusikan $x=3$ ke pembilang dan penyebut.','\\lim\\limits_{x\\to 3}\\dfrac{x^2+1}{x-1}=\\dfrac{3^2+1}{3-1}=\\dfrac{9+1}{2}'],
+        ['Sederhanakan.','=\\dfrac{10}{2}=5']],ans:'$\\lim\\limits_{x\\to 3}\\dfrac{x^2+1}{x-1}=5$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 5}\\sqrt{2x-1}$.',s:[
+        ['Di $x=5$, nilai di dalam akar adalah $2(5)-1=9$. Nilainya tidak negatif, jadi substitusi boleh dipakai.'],
+        ['Substitusikan $x=5$.','\\lim\\limits_{x\\to 5}\\sqrt{2x-1}=\\sqrt{2(5)-1}=\\sqrt{9}'],
+        ['Hitung akarnya.','=3']],ans:'$\\lim\\limits_{x\\to 5}\\sqrt{2x-1}=3$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 2}\\dfrac{x-2}{x+3}$.',s:[
+        ['Substitusikan $x=2$.','\\dfrac{2-2}{2+3}=\\dfrac{0}{5}'],
+        ['Bentuk $\\dfrac{0}{5}$ bukan bentuk tak tentu. Nol dibagi bilangan yang bukan nol hasilnya nol.','=0']],ans:'$\\lim\\limits_{x\\to 2}\\dfrac{x-2}{x+3}=0$',
+       cat:'Hati-hati: hanya $\\dfrac{0}{0}$ yang disebut bentuk tak tentu. Bentuk $\\dfrac{0}{k}$ dengan $k\\neq 0$ langsung bernilai $0$.'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 1}\\dfrac{x+2}{x-1}$.',s:[
+        ['Substitusikan $x=1$.','\\dfrac{1+2}{1-1}=\\dfrac{3}{0}'],
+        ['Bentuk $\\dfrac{3}{0}$ tidak bisa disederhanakan, jadi periksa nilai di sekitar $x=1$. Dari kiri, misalnya $x=0{,}99$:','\\dfrac{0{,}99+2}{0{,}99-1}=\\dfrac{2{,}99}{-0{,}01}=-299'],
+        ['Dari kanan, misalnya $x=1{,}01$:','\\dfrac{1{,}01+2}{1{,}01-1}=\\dfrac{3{,}01}{0{,}01}=301'],
+        ['Makin dekat ke $1$, nilai dari kiri makin kecil tanpa batas ($-\\infty$) dan nilai dari kanan makin besar tanpa batas ($+\\infty$). Limit kiri dan limit kanan berbeda.']],ans:'$\\lim\\limits_{x\\to 1}\\dfrac{x+2}{x-1}$ tidak ada.'}
+     ],
+     cat:'Kesalahan yang sering terjadi: langsung menulis "limit tidak ada" saat mendapat $\\dfrac{0}{0}$. Bentuk $\\dfrac{0}{0}$ justru tanda bahwa fungsinya perlu diubah dulu dengan Cara 2 atau Cara 3.'},
+    {judul:'Faktorisasi',tab:'Faktorisasi',
+     kapan:'Dipakai jika substitusi menghasilkan $\\dfrac{0}{0}$ dan pembilang serta penyebutnya berbentuk polinomial (tanpa akar).',
+     konsep:'Jika substitusi $x=a$ membuat suatu polinomial bernilai $0$, maka $(x-a)$ pasti merupakan faktor polinomial itu (teorema faktor). Karena $x\\to a$ berarti $x$ dekat ke $a$ tetapi $x\\neq a$, faktor $(x-a)$ tidak bernilai nol sehingga boleh dicoret:',
+     rumus:'\\lim\\limits_{x\\to a}\\dfrac{(x-a)\\,P(x)}{(x-a)\\,Q(x)}=\\lim\\limits_{x\\to a}\\dfrac{P(x)}{Q(x)}=\\dfrac{P(a)}{Q(a)}',
+     langkah:['Substitusikan $x=a$ dan pastikan hasilnya $\\dfrac{0}{0}$.','Faktorkan pembilang dan penyebut. Salah satu faktor keduanya pasti $(x-a)$.','Coret faktor $(x-a)$ yang sama di pembilang dan penyebut.','Substitusikan lagi $x=a$ ke bentuk yang sudah sederhana. Jika masih $\\dfrac{0}{0}$, faktorkan lagi.'],
+     bantu:{judul:'Rumus faktorisasi yang sering dipakai',items:[
+      'x^2-a^2=(x-a)(x+a)',
+      'x^2+bx+c=(x+p)(x+q)\\quad\\text{dengan}\\ p+q=b\\ \\text{dan}\\ p\\cdot q=c',
+      'x^3-a^3=(x-a)\\left(x^2+ax+a^2\\right)',
+      'x^3+a^3=(x+a)\\left(x^2-ax+a^2\\right)'
+     ]},
+     contoh:[
+      {q:'Tentukan $\\lim\\limits_{x\\to 3}\\dfrac{x^2-9}{x-3}$.',s:[
+        ['Substitusikan $x=3$.','\\dfrac{3^2-9}{3-3}=\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Faktorkan pembilang dengan rumus selisih kuadrat: $x^2-9=(x-3)(x+3)$.','\\lim\\limits_{x\\to 3}\\dfrac{x^2-9}{x-3}=\\lim\\limits_{x\\to 3}\\dfrac{(x-3)(x+3)}{x-3}'],
+        ['Coret faktor $(x-3)$, karena $x\\neq 3$.','=\\lim\\limits_{x\\to 3}(x+3)'],
+        ['Substitusikan $x=3$.','=3+3=6']],ans:'$\\lim\\limits_{x\\to 3}\\dfrac{x^2-9}{x-3}=6$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 1}\\dfrac{x^2+2x-3}{x^2-1}$.',s:[
+        ['Substitusikan $x=1$: pembilang $1+2-3=0$ dan penyebut $1-1=0$.','\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Faktorkan pembilang. Cari dua bilangan yang hasil kalinya $-3$ dan jumlahnya $2$, yaitu $3$ dan $-1$.','x^2+2x-3=(x+3)(x-1)'],
+        ['Faktorkan penyebut dengan rumus selisih kuadrat.','x^2-1=(x-1)(x+1)'],
+        ['Tulis ulang limitnya, lalu coret faktor $(x-1)$.','\\lim\\limits_{x\\to 1}\\dfrac{(x+3)(x-1)}{(x-1)(x+1)}=\\lim\\limits_{x\\to 1}\\dfrac{x+3}{x+1}'],
+        ['Substitusikan $x=1$.','=\\dfrac{1+3}{1+1}=\\dfrac{4}{2}=2']],ans:'$\\lim\\limits_{x\\to 1}\\dfrac{x^2+2x-3}{x^2-1}=2$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to -1}\\dfrac{x^3+1}{x^2-x-2}$.',s:[
+        ['Substitusikan $x=-1$: pembilang $(-1)^3+1=0$ dan penyebut $(-1)^2-(-1)-2=0$.','\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Faktorkan pembilang dengan rumus jumlah pangkat tiga ($a=1$).','x^3+1=(x+1)\\left(x^2-x+1\\right)'],
+        ['Faktorkan penyebut. Dua bilangan yang hasil kalinya $-2$ dan jumlahnya $-1$ adalah $-2$ dan $1$.','x^2-x-2=(x-2)(x+1)'],
+        ['Coret faktor $(x+1)$, yaitu faktor yang bernilai nol saat $x=-1$.','\\lim\\limits_{x\\to -1}\\dfrac{(x+1)\\left(x^2-x+1\\right)}{(x-2)(x+1)}=\\lim\\limits_{x\\to -1}\\dfrac{x^2-x+1}{x-2}'],
+        ['Substitusikan $x=-1$.','=\\dfrac{(-1)^2-(-1)+1}{-1-2}=\\dfrac{3}{-3}=-1']],ans:'$\\lim\\limits_{x\\to -1}\\dfrac{x^3+1}{x^2-x-2}=-1$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 2}\\dfrac{x^3-3x^2+4}{x^2-4}$.',s:[
+        ['Substitusikan $x=2$: pembilang $8-12+4=0$ dan penyebut $4-4=0$.','\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Pembilang berderajat tiga dan sulit difaktorkan langsung, jadi bagi dengan $(x-2)$ memakai skema Horner. Koefisiennya $1,\\ -3,\\ 0,\\ 4$ (suku $x$ tidak ada, jadi koefisiennya $0$).','\\begin{array}{c|rrrr} 2 & 1 & -3 & 0 & 4 \\\\ & & 2 & -2 & -4 \\\\ \\hline & 1 & -1 & -2 & 0 \\end{array}'],
+        ['Sisanya $0$ dan hasil baginya $x^2-x-2=(x-2)(x+1)$. Jadi pembilang dapat ditulis:','x^3-3x^2+4=(x-2)(x-2)(x+1)'],
+        ['Faktorkan penyebut menjadi $(x-2)(x+2)$, lalu coret satu faktor $(x-2)$.','\\lim\\limits_{x\\to 2}\\dfrac{(x-2)(x-2)(x+1)}{(x-2)(x+2)}=\\lim\\limits_{x\\to 2}\\dfrac{(x-2)(x+1)}{x+2}'],
+        ['Substitusikan $x=2$. Hasilnya $\\dfrac{0}{4}$, bukan bentuk tak tentu.','=\\dfrac{(2-2)(2+1)}{2+2}=\\dfrac{0}{4}=0']],ans:'$\\lim\\limits_{x\\to 2}\\dfrac{x^3-3x^2+4}{x^2-4}=0$'}
+     ],
+     cat:'Yang boleh dicoret hanya faktor (bagian yang dikalikan), bukan suku (bagian yang dijumlahkan). Misalnya, $x$ pada $\\dfrac{x+3}{x+1}$ tidak boleh dicoret.'},
+    {judul:'Mengalikan dengan sekawan',tab:'Sekawan',
+     kapan:'Dipakai jika substitusi menghasilkan $\\dfrac{0}{0}$ dan pembilang atau penyebutnya memuat bentuk akar, sehingga sulit difaktorkan secara biasa.',
+     konsep:'Sekawan dari $\\sqrt{A}-B$ adalah $\\sqrt{A}+B$, dan sekawan dari $\\sqrt{A}-\\sqrt{B}$ adalah $\\sqrt{A}+\\sqrt{B}$: tanda di tengahnya dibalik. Hasil kali suatu bentuk akar dengan sekawannya tidak lagi memuat akar, karena berlaku rumus selisih kuadrat:',
+     rumus:'(p-q)(p+q)=p^2-q^2 \\quad\\Rightarrow\\quad \\left(\\sqrt{A}-B\\right)\\left(\\sqrt{A}+B\\right)=A-B^2',
+     langkah:['Substitusikan $x=a$ dan pastikan hasilnya $\\dfrac{0}{0}$.','Tentukan bagian yang memuat akar, lalu tulis sekawannya.','Kalikan pembilang dan penyebut dengan sekawan tersebut. Ini sama dengan mengalikan dengan $1$, jadi nilai fungsinya tidak berubah.','Kalikan hanya bagian akar dengan sekawannya memakai $(p-q)(p+q)=p^2-q^2$. Bagian lain cukup ditulis sebagai perkalian, tidak perlu dijabarkan.','Coret faktor $(x-a)$ yang muncul, lalu substitusikan lagi $x=a$.'],
+     bantu:{judul:'Pasangan bentuk akar dan sekawannya',items:[
+      '\\sqrt{A}-B \\;\\longleftrightarrow\\; \\sqrt{A}+B',
+      '\\sqrt{A}+B \\;\\longleftrightarrow\\; \\sqrt{A}-B',
+      '\\sqrt{A}-\\sqrt{B} \\;\\longleftrightarrow\\; \\sqrt{A}+\\sqrt{B}'
+     ]},
+     contoh:[
+      {q:'Tentukan $\\lim\\limits_{x\\to 9}\\dfrac{x-9}{\\sqrt{x}-3}$.',s:[
+        ['Substitusikan $x=9$.','\\dfrac{9-9}{\\sqrt{9}-3}=\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Akar ada di penyebut, yaitu $\\sqrt{x}-3$. Sekawannya $\\sqrt{x}+3$. Kalikan pembilang dan penyebut dengan sekawan itu.','\\lim\\limits_{x\\to 9}\\dfrac{x-9}{\\sqrt{x}-3}\\cdot\\dfrac{\\sqrt{x}+3}{\\sqrt{x}+3}'],
+        ['Penyebut menjadi $\\left(\\sqrt{x}\\right)^2-3^2=x-9$. Pembilang dibiarkan dalam bentuk perkalian.','=\\lim\\limits_{x\\to 9}\\dfrac{(x-9)\\left(\\sqrt{x}+3\\right)}{x-9}'],
+        ['Coret faktor $(x-9)$.','=\\lim\\limits_{x\\to 9}\\left(\\sqrt{x}+3\\right)'],
+        ['Substitusikan $x=9$.','=\\sqrt{9}+3=3+3=6']],ans:'$\\lim\\limits_{x\\to 9}\\dfrac{x-9}{\\sqrt{x}-3}=6$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 2}\\dfrac{\\sqrt{x+2}-2}{x-2}$.',s:[
+        ['Substitusikan $x=2$.','\\dfrac{\\sqrt{4}-2}{2-2}=\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Akar ada di pembilang. Sekawan dari $\\sqrt{x+2}-2$ adalah $\\sqrt{x+2}+2$.','\\lim\\limits_{x\\to 2}\\dfrac{\\sqrt{x+2}-2}{x-2}\\cdot\\dfrac{\\sqrt{x+2}+2}{\\sqrt{x+2}+2}'],
+        ['Pembilang menjadi $\\left(\\sqrt{x+2}\\right)^2-2^2=(x+2)-4=x-2$. Penyebut dibiarkan dalam bentuk perkalian.','=\\lim\\limits_{x\\to 2}\\dfrac{x-2}{(x-2)\\left(\\sqrt{x+2}+2\\right)}'],
+        ['Coret faktor $(x-2)$.','=\\lim\\limits_{x\\to 2}\\dfrac{1}{\\sqrt{x+2}+2}'],
+        ['Substitusikan $x=2$.','=\\dfrac{1}{\\sqrt{4}+2}=\\dfrac{1}{2+2}=\\dfrac{1}{4}']],ans:'$\\lim\\limits_{x\\to 2}\\dfrac{\\sqrt{x+2}-2}{x-2}=\\dfrac{1}{4}$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 3}\\dfrac{\\sqrt{x+1}-\\sqrt{2x-2}}{x-3}$.',s:[
+        ['Substitusikan $x=3$.','\\dfrac{\\sqrt{4}-\\sqrt{4}}{3-3}=\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Pembilang memuat dua akar. Sekawannya $\\sqrt{x+1}+\\sqrt{2x-2}$.','\\lim\\limits_{x\\to 3}\\dfrac{\\sqrt{x+1}-\\sqrt{2x-2}}{x-3}\\cdot\\dfrac{\\sqrt{x+1}+\\sqrt{2x-2}}{\\sqrt{x+1}+\\sqrt{2x-2}}'],
+        ['Pembilang menjadi $(x+1)-(2x-2)=-x+3=-(x-3)$.','=\\lim\\limits_{x\\to 3}\\dfrac{-(x-3)}{(x-3)\\left(\\sqrt{x+1}+\\sqrt{2x-2}\\right)}'],
+        ['Coret faktor $(x-3)$.','=\\lim\\limits_{x\\to 3}\\dfrac{-1}{\\sqrt{x+1}+\\sqrt{2x-2}}'],
+        ['Substitusikan $x=3$.','=\\dfrac{-1}{\\sqrt{4}+\\sqrt{4}}=\\dfrac{-1}{2+2}=-\\dfrac{1}{4}']],ans:'$\\lim\\limits_{x\\to 3}\\dfrac{\\sqrt{x+1}-\\sqrt{2x-2}}{x-3}=-\\dfrac{1}{4}$'},
+      {q:'Tentukan $\\lim\\limits_{x\\to 1}\\dfrac{x^2-1}{\\sqrt{x+3}-2}$.',s:[
+        ['Substitusikan $x=1$.','\\dfrac{1-1}{\\sqrt{4}-2}=\\dfrac{0}{0}\\quad\\text{(bentuk tak tentu)}'],
+        ['Akar ada di penyebut. Sekawan dari $\\sqrt{x+3}-2$ adalah $\\sqrt{x+3}+2$.','\\lim\\limits_{x\\to 1}\\dfrac{x^2-1}{\\sqrt{x+3}-2}\\cdot\\dfrac{\\sqrt{x+3}+2}{\\sqrt{x+3}+2}'],
+        ['Penyebut menjadi $(x+3)-4=x-1$. Pembilang difaktorkan: $x^2-1=(x-1)(x+1)$. Pada soal ini sekawan dan faktorisasi dipakai bersama.','=\\lim\\limits_{x\\to 1}\\dfrac{(x-1)(x+1)\\left(\\sqrt{x+3}+2\\right)}{x-1}'],
+        ['Coret faktor $(x-1)$.','=\\lim\\limits_{x\\to 1}(x+1)\\left(\\sqrt{x+3}+2\\right)'],
+        ['Substitusikan $x=1$.','=(1+1)\\left(\\sqrt{4}+2\\right)=2\\cdot 4=8']],ans:'$\\lim\\limits_{x\\to 1}\\dfrac{x^2-1}{\\sqrt{x+3}-2}=8$'}
+     ],
+     cat:'Saat mengalikan sekawan, jangan menjabarkan bagian yang bukan akar. Biarkan misalnya $(x-9)\\left(\\sqrt{x}+3\\right)$ tetap dalam bentuk perkalian agar faktor $(x-9)$ mudah dicoret.'}
+   ]
+  },
   widget:{type:'limit',cfg:LIM_B},
   ex:{q:'Tentukan lim (x² − x − 6)/(x − 3) untuk x → 3.',steps:['Substitusi x = 3: pembilang 9 − 3 − 6 = 0 dan penyebut 0, bentuknya 0/0.','Faktorkan pembilang: x² − x − 6 = (x − 3)(x + 2).','Coret faktor (x − 3), sehingga fungsinya menjadi x + 2.','Substitusi x = 3: 3 + 2 = 5. Jadi limitnya 5.']}},
  {id:'2.1',m:'turunan',title:'Konsep turunan',icon:'chart',goal:'Menafsirkan turunan sebagai gradien garis singgung.',
@@ -509,6 +667,33 @@ function qContent(q){
   return h;
 }
 function keyHtml(q){return q.t==='pg'?'<b>'+LET[q.a]+'.</b> '+rich(q.o[q.a]):rich(q.show)}
+
+/* --- materi lengkap: tiga cara menghitung limit aljabar --- */
+var curMet=0;
+function dispTex(t){return '<div class="mdisp"><span class="m md" data-tex="'+esc(t)+'">'+esc(t)+'</span></div>'}
+function exHtml(e,label){
+  return '<div class="exbox"><span class="lab">'+esc(label)+'</span><p class="exq">'+rich(e.q)+'</p><span class="lab" style="color:var(--blue)">Penyelesaian</span><ol class="sol">'+
+    e.s.map(function(p){return '<li><span>'+rich(p[0])+'</span>'+(p[1]?dispTex(p[1]):'')+'</li>'}).join('')+
+    '</ol><p class="ans">Jadi, '+rich(e.ans)+'</p>'+(e.cat?'<p class="note" style="line-height:1.8">'+rich(e.cat)+'</p>':'')+'</div>';
+}
+function metodeHtml(M,k){
+  var c=M.cara[k];
+  var h='<div class="head" style="gap:10px"><span class="chip">Cara '+(k+1)+'</span><h3 style="font-size:1.2rem">'+esc(c.judul)+'</h3></div>';
+  h+='<p class="goal"><b>Kapan dipakai:</b> '+rich(c.kapan)+'</p>';
+  h+='<p style="line-height:1.8">'+rich(c.konsep)+'</p>'+dispTex(c.rumus);
+  h+='<div><span class="lab">Langkah-langkah</span><ol class="steps" style="margin-top:8px">'+c.langkah.map(function(t){return '<li>'+rich(t)+'</li>'}).join('')+'</ol></div>';
+  if(c.bantu)h+='<div class="bantu"><span class="lab">'+esc(c.bantu.judul)+'</span>'+c.bantu.items.map(dispTex).join('')+'</div>';
+  h+='<div class="exlist">'+c.contoh.map(function(e,i){return exHtml(e,'Contoh '+(i+1))}).join('')+'</div>';
+  if(c.cat)h+='<p class="info" style="line-height:1.8">'+rich(c.cat)+'</p>';
+  return h;
+}
+function metodePanel(M){
+  return '<div class="panel rich" id="mtd"><h3>Tiga cara menghitung limit aljabar</h3>'+
+   '<p class="fb">Pelajari alurnya dulu, lalu buka tiap cara untuk melihat konsep, langkah, dan contoh soal dengan penyelesaian lengkap.</p>'+
+   '<div class="alur"><span class="lab">Alur memilih cara</span><ol class="steps">'+M.alur.map(function(t){return '<li>'+rich(t)+'</li>'}).join('')+'</ol></div>'+
+   '<div class="subtabs" id="mtabs">'+M.cara.map(function(c,i){return '<button type="button" data-met="'+i+'" aria-pressed="'+(i===curMet)+'">Cara '+(i+1)+' · '+esc(c.tab)+'</button>'}).join('')+'</div>'+
+   '<div id="mbody">'+metodeHtml(M,curMet)+'</div></div>';
+}
 
 /* --- pembaca jawaban isian: aman, tanpa eval --- */
 var SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
@@ -763,16 +948,16 @@ function limitWidget(root,cfg){
   var sel=$('#'+u+'f',root),rng=$('#'+u+'d',root);
   function draw(){
     var F=cfg.fns[+sel.value],g=mk(F.xr,F.yr);
-    var d=rng.value/1000*F.dmax,at=Math.abs(d)<F.dmax*0.0015,x=F.a+d,y=F.f(x);
+    var d=rng.value/1000*F.dmax,at=Math.abs(d)<F.dmax*0.0015,x=at?F.a:F.a+d,y=F.f(x);
     var s=g.base()+g.curve(F.f,'cv');
     s+='<line class="guide" x1="'+g.X(F.a)+'" x2="'+g.X(F.a)+'" y1="0" y2="260"/>';
     F.holes.forEach(function(h){s+='<circle class="hole" cx="'+g.X(h[0])+'" cy="'+g.Y(h[1])+'" r="5"/>'});
-    if(!at&&isFinite(y))s+='<line class="guide" x1="'+g.X(x)+'" x2="'+g.X(x)+'" y1="'+g.Y(y)+'" y2="260"/><circle class="pt" cx="'+g.X(x)+'" cy="'+g.Y(y)+'" r="7"/>';
+    if(isFinite(y))s+='<line class="guide" x1="'+g.X(x)+'" x2="'+g.X(x)+'" y1="'+g.Y(y)+'" y2="260"/><circle class="'+(at?'pt2':'pt')+'" cx="'+g.X(x)+'" cy="'+g.Y(y)+'" r="7"/>';
     $('#'+u+'s',root).innerHTML=s;
     $('#'+u+'x',root).textContent=at?'x = a':fmt(x,3);
-    $('#'+u+'y',root).textContent=(at||!isFinite(y))?'tidak ada':fmt(y,4);
+    $('#'+u+'y',root).textContent=isFinite(y)?fmt(y,4):'tidak ada';
     $('#'+u+'L',root).textContent=F.L==null?'tidak ada':(F.Ltext||String(F.L));
-    var msg=at?'Tepat di x = a fungsi tidak terdefinisi (lingkaran kosong). ':('Titik bergerak dari '+(d<0?'kiri':'kanan')+'. ');
+    var msg=at?(isFinite(y)?'Tepat di x = a fungsi terdefinisi, dan nilai f(a) sama dengan nilai limitnya. ':'Tepat di x = a fungsi tidak terdefinisi (lingkaran kosong). '):('Titik bergerak dari '+(d<0?'kiri':'kanan')+'. ');
     $('#'+u+'m',root).textContent=msg+F.note;
     var rows='';
     [0.1,0.01,0.001].forEach(function(e){
@@ -959,6 +1144,8 @@ function vMateri(m){
    '<div class="head"><span class="chip">'+s.id+'</span><h2>'+esc(s.title)+'</h2></div>'+
    '<p class="goal"><b>Tujuan:</b> '+esc(s.goal)+'</p>'+
    '<div class="prose">'+s.text.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+s.formulas.map(function(f){return '<div class="formula">'+esc(f)+'</div>'}).join('')+'</div>'+
+   (s.rinci?'<div class="exlist rich">'+s.rinci.map(function(e){return exHtml(e,e.lab)}).join('')+'</div>':'')+
+   (s.metode?metodePanel(s.metode):'')+
    '<div class="panel" id="wg"></div>'+
    '<div class="panel"><h3>Contoh soal</h3><p>'+esc(s.ex.q)+'</p><ol class="steps" id="steps">'+s.ex.steps.map(function(t,k){return '<li'+(k>0?' hidden':'')+'>'+esc(t)+'</li>'}).join('')+'</ol><div class="btns"><button class="btn" type="button" id="more">Tampilkan langkah berikutnya</button></div></div>'+
    '<div class="panel"><h3>Latihan</h3><p class="fb">'+s.lat.filter(function(q){return q.t==='pg'}).length+' soal pilihan ganda dan '+s.lat.filter(function(q){return q.t==='is'}).length+' soal isian singkat. Tekan <b>Periksa jawaban</b> setelah semua soal dijawab untuk melihat kunci dan pembahasan.</p><div id="lat"></div></div>'+
@@ -967,6 +1154,11 @@ function vMateri(m){
 function bindMateri(m){
   var subs=subList(m),id=curSub[m],s=subs.filter(function(x){return x.id===id})[0]||subs[0];
   $$('#subtabs button').forEach(function(b){b.onclick=function(){curSub[m]=b.dataset.sub;draw()}});
+  if(s.metode)$$('#mtabs button').forEach(function(b){b.onclick=function(){
+    curMet=Number(b.dataset.met);
+    $$('#mtabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var mb=$('#mbody');mb.innerHTML=metodeHtml(s.metode,curMet);renderTex(mb);
+  }});
   WIDGETS[s.widget.type]($('#wg'),s.widget.cfg);
   var shown=1,items=$$('#steps li'),more=$('#more');
   if(items.length<=1)more.disabled=true;
